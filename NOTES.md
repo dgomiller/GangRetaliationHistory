@@ -41,7 +41,7 @@ Steps: (1) back up the three places the mod lives into `Other/`; (2) diff the ne
 
 ## 5. Permissions and license
 
-- Gang Retaliation's Nexus page (checked 2026-11-11): no uploading elsewhere, modification only with the author's permission, no conversion, asset use needs permission, no use in sold / donation-point mods. Hence Expanded Names (a modified copy of his `names.lua`) and the History mod (reuses a few of his values/idioms: gang colors, hub-button and menu-entry pattern) needed his OK; he gave it (see Status). Keep his message as proof and say so on the mod page. (#32, #37)
+- Gang Retaliation's Nexus page (checked 2026-11-11): no uploading elsewhere, modification only with the author's permission, no conversion, asset use needs permission, no use in sold / donation-point mods. Hence Expanded Names (a modified copy of their `names.lua`) and the History mod (reuses a few of their values/idioms: gang colors, hub-button and menu-entry pattern) needed their OK; they gave it (see Status). Keep their message as proof and say so on the mod page. (#32, #37)
 - License decision: the Cyberpunk mods mirror Gang Retaliation's permissions (strict): no reuploading, modification/reuse of code or assets only with permission, no porting, no selling or Donation Points; clause 2 allows private, never-shared changes. (#36)
 - Nexus has an AI-disclosure section: declare AI assistance when uploading. (#32)
 

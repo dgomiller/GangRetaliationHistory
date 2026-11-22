@@ -27,7 +27,7 @@ It does [b]not[/b] modify Gang Retaliation. It reads the messages the mod alread
 Load a save and give it a few seconds, then open the Nemeses screen and pick HISTORY in the switcher (GANGS | TERRITORY | ARSENAL | HISTORY).[/color]
 
 [size=4][b]Optional file: Expanded Names[/b][/size]
-[color=#D4D4D8]Gang Retaliation picks Nemesis names, handles and titles from fairly short lists, so names repeat (and get numerals like "Static II"). The optional [b]Expanded Names[/b] file extends every list to roughly 40-50 entries. It is published with NovaAntonsito's permission. It [b]replaces[/b] one of Gang Retaliation's files (modules/names.lua, data only; his code in it is unchanged), so install it only on the Gang Retaliation version it was built for (1.3.3 to 1.4.0) and read its README first. Updating Gang Retaliation restores the original file. This mod works the same with or without it.[/color]
+[color=#D4D4D8]Gang Retaliation picks Nemesis names, handles and titles from fairly short lists, so names repeat (and get numerals like "Static II"). The optional [b]Expanded Names[/b] file extends every list to roughly 40-50 entries. It is published with NovaAntonsito's permission. It [b]replaces[/b] one of Gang Retaliation's files (modules/names.lua, data only; their code in it is unchanged), so install it only on the Gang Retaliation version it was built for (1.3.3 to 1.4.0) and read its README first. Updating Gang Retaliation restores the original file. This mod works the same with or without it.[/color]
 
 [size=4][b]Uninstallation[/b][/size]
 [color=#D4D4D8]Remove the mod in Vortex, or delete the three paths above. Your history.log lives only in the mod's data folder, so copy it first if you want to keep it. Gang Retaliation is not affected.[/color]

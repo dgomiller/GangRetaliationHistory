@@ -487,12 +487,17 @@ public class GRChronHistoryController extends gameuiMenuGameController {
         this.m_summary = summary;
 
         // Tabs: a 236 x 60 canvas per gang with the label centered in it (same construction as the Nemeses
-        // screen); the whole row is centered on the screen.
+        // screen); the whole row is centered in the space to the right of the view switcher (not the full
+        // screen - with the switcher's real width at the left, "full-width center then clamp" always just
+        // pinned the row to the clamp instead of actually centering it).
         let slot: Float = 250.0;
         let count: Int32 = ArraySize(this.m_gangKeys) + 1;   // + the Full History tab at the start
-        let startX: Float = (3840.0 - (Cast<Float>(count) * slot - 14.0)) / 2.0;
-        if startX < 1180.0 {
-            startX = 1180.0;   // keep clear of the view switcher on the left
+        let switcherRight: Float = 1180.0;   // left edge of the space available for the tab row
+        let available: Float = 3840.0 - switcherRight;
+        let rowWidth: Float = Cast<Float>(count) * slot - 14.0;
+        let startX: Float = switcherRight + (available - rowWidth) / 2.0;
+        if startX < switcherRight {
+            startX = switcherRight;   // guard in case a future gang count overflows the available space
         }
         let i: Int32 = 0;
         while i < count {
@@ -553,7 +558,10 @@ public class GRChronHistoryController extends gameuiMenuGameController {
         scroller.direction = inkEScrollDirection.Horizontal;
         scroller.scrollSpeedMouse = 75.0;
         scroller.scrollSpeedGamepad = 75.0;
-        scroller.useGlobalInput = true;
+        // false, not true: with useGlobalInput on, this reacts to the mouse wheel no matter where the
+        // cursor is, so it and the timeline scroll below moved together on any wheel input. false scopes
+        // wheel input to whichever scroll area is actually hovered.
+        scroller.useGlobalInput = false;
         host.AttachController(scroller);
         this.m_listScroller = scroller;
 
@@ -894,7 +902,7 @@ public class GRChronHistoryController extends gameuiMenuGameController {
         scroller.direction = inkEScrollDirection.Vertical;
         scroller.scrollSpeedMouse = 90.0;
         scroller.scrollSpeedGamepad = 90.0;
-        scroller.useGlobalInput = true;
+        scroller.useGlobalInput = false;  // see the member-list scroller above - scope wheel to hover
         host.AttachController(scroller);
         this.m_timeScroller = scroller;
 
