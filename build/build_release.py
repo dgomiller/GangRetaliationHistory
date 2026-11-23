@@ -22,7 +22,7 @@ MOD = HERE.parent                                   # Working/GangRetaliationHis
 ROOT = MOD.parent.parent                            # CYBERPUNK MODS
 TOOLS = ROOT / "Tools"
 NAME = "GangRetaliationHistory"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 CET = Path("bin/x64/plugins/cyber_engine_tweaks/mods") / NAME
 SCRIPTS = Path("r6/scripts") / NAME

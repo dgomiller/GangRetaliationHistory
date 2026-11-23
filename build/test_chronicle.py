@@ -246,7 +246,7 @@ def test_feed():
 
         events["onInit"]()
         assert ("GangRetaliation.GRDetection", "Notify") in observed
-        assert [p for p in prints if "hooked" in p and "v1.2.0" in p], prints
+        assert [p for p in prints if "hooked" in p and "v1.2.1" in p], prints
 
         # ---- first tick: the legacy log is converted, then fed
         before = open("data/history.log", encoding="utf-8").read()

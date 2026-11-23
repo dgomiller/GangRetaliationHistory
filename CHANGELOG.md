@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- **Migration bridge for Gang Retaliation's upcoming built-in History.** `init.lua` now returns a `getHistoryLines()` function that Gang Retaliation can call directly (via CET's `GetMod("GangRetaliationHistory")`) to pull this mod's own log in-memory - no file copying, no manual steps. If you update to this version before updating Gang Retaliation to the release that merges History in, your log carries over automatically the first time both mods are loaded together. Nothing else about this mod changes; it keeps working exactly as it does today either way.
+
 ## 1.2.0
 
 - The History screen now has the **same view switcher as Gang Retaliation's Nemeses screen** (TAB, GANGS | TERRITORY | ARSENAL) with **HISTORY** added at the end and highlighted, so it reads as one more page of that screen. Clicking GANGS, TERRITORY or ARSENAL opens the Nemeses screen on that page (uses `GRMenuData.RequestView`).
