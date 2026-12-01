@@ -29,9 +29,11 @@ Never used this mod before? You don't need it. Gang Retaliation records history 
 `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\` (an `init.lua` and an empty `data` folder).
 If you are updating a manual install, also delete these old files, which 1.3.0 no longer uses:
 
-- `archive\pc\mod\GangRetaliationHistory.archive`
 - `r6\scripts\GangRetaliationHistory\` (the whole folder)
 - `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\modules\`
+
+**Do not delete `archive\pc\mod\GangRetaliationHistory.archive`.** Gang Retaliation now ships its own file with
+that name for its History tabs.
 
 Keep `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\data\history.log`: that is your history.
 

@@ -21,7 +21,7 @@ Never used this mod before? You don't need it. Gang Retaliation records history 
 [size=4][b]Installation[/b][/size]
 [color=#D4D4D8][b]Automatic:[/b] update with Vortex Mod Manager.
 
-[b]Manual:[/b] extract the download into your Cyberpunk 2077 folder. If you are updating a manual install, also delete the old [i]archive\pc\mod\GangRetaliationHistory.archive[/i], the [i]r6\scripts\GangRetaliationHistory[/i] folder and the [i]modules[/i] folder inside the mod's CET folder. Keep [i]data\history.log[/i]: that is your history.[/color]
+[b]Manual:[/b] extract the download into your Cyberpunk 2077 folder. If you are updating a manual install, also delete the old [i]r6\scripts\GangRetaliationHistory[/i] folder and the [i]modules[/i] folder inside the mod's CET folder. Keep [i]data\history.log[/i]: that is your history. [b]Do not delete archive\pc\mod\GangRetaliationHistory.archive[/b]: Gang Retaliation now ships its own file with that name.[/color]
 
 [size=4][b]Already uninstalled the old version?[/b][/size]
 [color=#D4D4D8]If you still have a copy of history.log, put it in Gang Retaliation's own CET folder as [i]data\legacy_history.log[/i] and load a save. Gang Retaliation picks it up from there.[/color]
