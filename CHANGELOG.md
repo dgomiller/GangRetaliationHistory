@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- **Migration helper only.** History is now built into Gang Retaliation (1.5.6 and newer), so this mod no longer records, tracks or shows anything. It only hands the history you recorded with earlier versions to Gang Retaliation, which imports it automatically the first time you load a save with both installed. After that, uninstall this mod.
+- Removed: the History screen, its scripts and archive, the message recorder (`modules/tagger.lua`) and the log rotation. Your existing `data/history.log` is kept and read as-is.
+- Requires Gang Retaliation 1.5.6 or newer.
+
 ## 1.2.1
 
 - **Migration bridge for Gang Retaliation's upcoming built-in History.** `init.lua` now returns a `getHistoryLines()` function that Gang Retaliation can call directly (via CET's `GetMod("GangRetaliationHistory")`) to pull this mod's own log in-memory - no file copying, no manual steps. If you update to this version before updating Gang Retaliation to the release that merges History in, your log carries over automatically the first time both mods are loaded together. Nothing else about this mod changes; it keeps working exactly as it does today either way.

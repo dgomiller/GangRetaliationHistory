@@ -2,8 +2,11 @@
 
   python -I build_release.py [--skip-checks]
 
-1. Pre-flight (unless --skip-checks): offline redscript compile check + Lua tests. Aborts on failure.
-2. Verifies the version string matches in init.lua, README.md, CHANGELOG.md and the Nexus text.
+1.3.0+ is a migration helper only: one CET init.lua that exports getHistoryLines() to Gang Retaliation.
+No redscript, no archive.
+
+1. Pre-flight (unless --skip-checks): Lua syntax check of init.lua (lupa). Aborts on failure.
+2. Verifies the version string matches in init.lua and CHANGELOG.md.
 3. Writes the in-game tree to  Distribution/GangRetaliationHistory/<version>/  and builds
    GangRetaliationHistory_v<version>.zip from only that tree.
    NEXUS_DESCRIPTION.txt is deliberately NOT shipped (publishing-only text).
@@ -11,7 +14,6 @@ Never touches the game folder.
 """
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import zipfile
@@ -20,25 +22,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MOD = HERE.parent                                   # Working/GangRetaliationHistory
 ROOT = MOD.parent.parent                            # CYBERPUNK MODS
-TOOLS = ROOT / "Tools"
 NAME = "GangRetaliationHistory"
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 
 CET = Path("bin/x64/plugins/cyber_engine_tweaks/mods") / NAME
-SCRIPTS = Path("r6/scripts") / NAME
 FILES = [  # (source relative to Working/<mod>, destination relative to the game root)
-    (Path("archive/pc/mod") / f"{NAME}.archive", Path("archive/pc/mod") / f"{NAME}.archive"),
-    (SCRIPTS / "Data.reds", SCRIPTS / "Data.reds"),
-    (SCRIPTS / "History.reds", SCRIPTS / "History.reds"),
-    (SCRIPTS / "Localization.reds", SCRIPTS / "Localization.reds"),
     (CET / "init.lua", CET / "init.lua"),
-    (CET / "modules/tagger.lua", CET / "modules/tagger.lua"),
     (CET / "data/.keep", CET / "data/.keep"),
     (Path("README.md"), CET / "README.md"),
     (Path("LICENSE"), CET / "LICENSE"),
     (Path("CHANGELOG.md"), CET / "CHANGELOG.md"),
 ]
-NOT_SHIPPED = ["NEXUS_DESCRIPTION.txt"]
+NOT_SHIPPED = ["NEXUS_DESCRIPTION.txt", "history.log", "tagger.lua", ".reds", ".archive"]
 
 
 def fail(msg):
@@ -46,20 +41,17 @@ def fail(msg):
 
 
 def run_checks():
-    print("== pre-flight: offline compile check")
-    r = subprocess.run([sys.executable, "-I", str(TOOLS / "scc_check.py"), str(MOD / SCRIPTS)],
-                       capture_output=True, text=True, errors="replace")
-    if "exit code: 0" not in r.stdout:
-        print(r.stdout[-3000:])
-        fail("redscript compile check did not pass")
-    print("   compiles cleanly")
-    print("== pre-flight: Lua tests")
-    r = subprocess.run([sys.executable, "-I", str(HERE / "test_chronicle.py")], capture_output=True, text=True,
-                       errors="replace", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
-    if "ALL TESTS PASSED" not in r.stdout:
-        print(r.stdout[-3000:], r.stderr[-1500:])
-        fail("Lua tests did not pass")
-    print("   all tests passed")
+    print("== pre-flight: Lua syntax check")
+    try:
+        import lupa
+    except ImportError:
+        fail("lupa not installed (pip install lupa) - or pass --skip-checks")
+    lua = lupa.LuaRuntime()
+    src = (MOD / CET / "init.lua").read_text(encoding="utf-8")
+    err = lua.eval('function(s) local f, e = load(s); if f then return "" end; return e end')(src)
+    if err:
+        fail("init.lua does not parse: " + str(err))
+    print("   init.lua parses")
 
 
 def check_version():

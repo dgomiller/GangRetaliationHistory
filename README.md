@@ -1,87 +1,60 @@
 # Gang Retaliation History
 
-A companion mod for [**Gang Retaliation**](https://www.nexusmods.com/cyberpunk2077/mods/36235). It adds a
-**Nemesis History** screen, opened from the **HISTORY** entry at the end of the view switcher on Gang Retaliation's Nemeses screen (GANGS | TERRITORY | ARSENAL | HISTORY), so you can look back at everything that has
-happened to your Nemeses and their gangs: who escaped, who was promoted, who died, which gangs went to war.
+**History is now built into [Gang Retaliation](https://www.nexusmods.com/cyberpunk2077/mods/36235) (1.5.6 and
+newer).** Open a Nemesis on the GANGS screen and use its **History** and **Gang History** tabs.
 
-It does **not** modify Gang Retaliation. It reads the messages the mod already shows you and keeps them
-in order, so the history only covers what happens **after you install it**.
+Version 1.3.0 of this mod is a **migration helper only**. It no longer records, tracks or shows anything. Its one
+job is to hand the history you recorded with earlier versions over to Gang Retaliation, so you don't lose it.
 
-## What you get
+## How to move your history over
 
-- **Nemesis History**, the HISTORY page of the Nemeses screen.
-  - **Full History** tab: an *All History* card and one card per gang. Pick one to see every event, or just
-    that gang's events (each row shows which gang it belongs to).
-  - One tab per gang, with an *All Gang History* card followed by its members: alive first by rank, then the
-    fallen. Pick a member to see only their events.
-  - A timeline from oldest to newest with a day label for each day, opening at the newest event. Event tags:
-    `DEATH`, `RAID`, `ARRESTED`, `RELEASED`, `AMBUSH`, `BACKUP`, `ESCAPED`, `PROMOTED`, `NEW FACE`, `FEUD`,
-    `POWER VACUUM`, `RETURNED`, `TRAIT`, `WAR`, `TERRITORY`, `STRONGHOLD`, `WEAPON`, `INTEL`.
-  - Mouse wheel scrolls the timeline and the card list. `A` / `D` switch tabs, `Esc` goes back.
-- **history.log**: a plain text record of every message, kept in a **language-neutral** form (the message type
-  plus its parts, with the text as shown beside it). The screen re-renders the whole history in whatever language
-  the game uses now, so switching English <-> Spanish changes every sentence, old ones included.
-- **English and Spanish**, following your game language, using the same localization setup as Gang Retaliation.
+1. Update **Gang Retaliation** to 1.5.6 or newer.
+2. Update **this mod** to 1.3.0. Your recorded history (`data/history.log`) stays where it is.
+3. Launch the game and load a save. Gang Retaliation imports the old history automatically, once.
+4. Check a Nemesis's History tab, then **uninstall this mod**. Gang Retaliation remembers the import, so
+   nothing is lost or duplicated.
+
+Never used this mod before? You don't need it. Gang Retaliation records history on its own.
 
 ## Requirements
 
-- **Gang Retaliation 1.4.5 or newer** (older versions: use History 1.1.1) and everything it requires: Cyber Engine Tweaks, RED4ext, redscript,
-  Codeware, ArchiveXL, TweakXL and Mod Settings. See its mod page for the current versions.
+- **Gang Retaliation 1.5.6 or newer** and Cyber Engine Tweaks.
 - Cyberpunk 2077 2.5.
 
 ## Installation
 
-**Automatic:** install with Vortex Mod Manager.
+**Automatic:** update with Vortex Mod Manager.
 
-**Manual:** extract the download into your Cyberpunk 2077 folder. It adds:
+**Manual:** extract the download into your Cyberpunk 2077 folder. It contains only
+`bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\` (an `init.lua` and an empty `data` folder).
+If you are updating a manual install, also delete these old files, which 1.3.0 no longer uses:
 
 - `archive\pc\mod\GangRetaliationHistory.archive`
-- `r6\scripts\GangRetaliationHistory\` (three `.reds` files)
-- `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\`
+- `r6\scripts\GangRetaliationHistory\` (the whole folder)
+- `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\modules\`
 
-Load a save and give it a few seconds. In the CET console you should see
-`[GangRetaliationHistory] hooked GangRetaliation.GRDetection:Notify` and, once a save is loaded,
-`History screen fed: N events, ...`.
+Keep `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliationHistory\data\history.log`: that is your history.
 
-## Uninstallation
+## Already uninstalled the old version?
 
-Delete the three paths above (or remove the mod in Vortex). Your `history.log` lives only in the
-`GangRetaliationHistory\data` folder, so copy it first if you want to keep it. Gang Retaliation itself is
-not affected.
+If `history.log` is gone, there is nothing to import. If you still have a copy, put it in Gang Retaliation's own
+folder as `bin\x64\plugins\cyber_engine_tweaks\mods\GangRetaliation\data\legacy_history.log` and load a save:
+Gang Retaliation picks it up from there instead.
 
 ## How it works
 
-The CET part watches the method Gang Retaliation uses to show each message and matches it against the mod's own
-message templates. That turns it into a message type plus typed parts (nemesis, gang, rank, trait, ...), which is
-what gets saved. Each event is also tagged with the gangs and Nemeses it names, using the live Nemesis roster.
-Before the events go to the screen, each one is rendered in the active language with the mod's own text. They are
-handed to a small script system that the History screen reads. The screen's resource is a tiny archive;
-everything on it is drawn by script.
-
-If you already have a `history.log` from an earlier build, it is converted automatically the first time a save
-loads; the original is kept once as `history.log.v1.bak`.
-
-## Known limitations
-
-- History starts when you install the mod. Earlier events are not recovered.
-- Only messages Gang Retaliation actually shows are recorded. The newest 600 events per campaign are kept
-  on the screen.
-- The screen shows what the mod had recorded when you opened it; reopen it to see new events.
-- **Nemesis titles** ("the Usurper" / "el Usurpador") live inside Gang Retaliation's own data, which this mod cannot
-  read, so they are shown as they were recorded. Everything else in a sentence follows the game language.
-- It depends on a few public parts of Gang Retaliation (its message method, campaign ID and Nemesis roster
-  data). **If a Gang Retaliation update changes them, this mod may stop working or fail to compile** until it
-  is updated. If you get a redscript compilation error after updating Gang Retaliation, remove this mod's
-  `r6\scripts\GangRetaliationHistory` folder until a new version is out.
+Cyber Engine Tweaks doesn't let one mod read another mod's files. So this mod's `init.lua` returns a small
+`getHistoryLines()` function, and Gang Retaliation calls it through CET's `GetMod("GangRetaliationHistory")`. It
+reads `data/history.log.old` (if an earlier version rotated the log aside) and then `data/history.log`, and
+returns the lines oldest first. That's all it does.
 
 ## Credits
 
-- **NovaAntonsito**, for [Gang Retaliation](https://www.nexusmods.com/cyberpunk2077/mods/36235). This mod
-  builds on it and would not exist without it.
-- psiberx, for Codeware (localization) and TweakXL; jac3km4 and the redscript team; the Cyber Engine Tweaks
-  and RED4ext teams; the WolvenKit team and the REDmodding wiki.
-- The **Ping** mod by theCyanideX was a reference for how the game's scroll widgets fit together. The code in this
-  mod is separately written and contains none of Ping's files.
+- **NovaAntonsito**, for [Gang Retaliation](https://www.nexusmods.com/cyberpunk2077/mods/36235), and for taking
+  History into the main mod.
+- psiberx, for Codeware and TweakXL; jac3km4 and the redscript team; the Cyber Engine Tweaks and RED4ext teams;
+  the WolvenKit team and the REDmodding wiki.
+- The **Ping** mod by theCyanideX was a reference for the scroll widgets of the old History screen.
 - Built by RedFalcon with AI assistance (Claude).
 
 ## License
